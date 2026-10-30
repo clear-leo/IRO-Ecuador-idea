@@ -107,6 +107,8 @@ class Information(ttk.Frame):
                 self.serial.writeLine(self.datos[pais].get("angulo"))
             if pais == "cero":
                 self.serial.writeLine(0)
+                time.sleep(5)
+                self.master.quit()
             if pais == "reset":
                 self.serial.writeLine(0)
                 time.sleep(5)
