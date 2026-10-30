@@ -4,6 +4,7 @@ from vosk import Model, KaldiRecognizer
 
 FRASES = {
 "cero":"cero",
+"reiniciar":"reset",
 "angola":"angola",
 "argelia":"argelia",
 "benín":"benín",
