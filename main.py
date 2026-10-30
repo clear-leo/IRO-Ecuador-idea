@@ -5,6 +5,8 @@ from queue import Empty
 
 from Serial import Serial
 from Voice import Voice
+import os, sys, time
+
 
 root = ttk.App(title="App proyectadisima", theme="bootstrap-dark")
 root.attributes("-fullscreen", True)
@@ -105,6 +107,9 @@ class Information(ttk.Frame):
                 self.serial.writeLine(self.datos[pais].get("angulo"))
             if pais == "cero":
                 self.serial.writeLine(0)
+                time.sleep(5)
+                self.master.quit()
+                os.execl(sys.executable, sys.executable, *sys.argv)
         except Empty:
             pass
         self.master.after(200, self.__update_country)
